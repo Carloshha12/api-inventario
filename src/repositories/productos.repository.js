@@ -3,8 +3,12 @@ import { pool } from '../config/db.js';
 const COLUMNAS_PRODUCTOS = `id, sku, nombre, descripcion, precio,
   stock_actual, stock_minimo, activo, created_at, updated_at`;
 
+// solo lista los productos activos: los dados de baja se conservan en la base
+// para no perder el historial de movimientos, pero no aparecen en el listado
 export async function listarProductos() {
-  const resultado = await pool.query(`SELECT ${COLUMNAS_PRODUCTOS} FROM productos ORDER BY id`);
+  const resultado = await pool.query(
+    `SELECT ${COLUMNAS_PRODUCTOS} FROM productos WHERE activo = true ORDER BY id`
+  );
   return resultado.rows;
 }
 
