@@ -1,12 +1,13 @@
 import { Router } from 'express';
 import * as productosController from '../controllers/productos.controller.js';
+import { revisarBody } from '../middlewares/validar.js';
 
 const router = Router();
 
 router.get('/', productosController.listarProductos);
 router.get('/:id', productosController.obtenerProductoPorId);
-router.post('/', productosController.crearProducto);
-router.put('/:id', productosController.actualizarProducto);
+router.post('/', revisarBody, productosController.crearProducto);
+router.put('/:id', revisarBody, productosController.actualizarProducto);
 router.delete('/:id', productosController.eliminarProducto);
 
 export default router;
