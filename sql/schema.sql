@@ -13,6 +13,7 @@ CREATE TABLE productos (
   created_at    TIMESTAMPTZ    NOT NULL DEFAULT now(),
   updated_at    TIMESTAMPTZ    NOT NULL DEFAULT now()
 );
+
 CREATE TABLE movimientos (
   id            SERIAL         PRIMARY KEY,
   producto_id   INTEGER        NOT NULL REFERENCES productos(id) ON DELETE RESTRICT,
@@ -21,4 +22,5 @@ CREATE TABLE movimientos (
   created_at    TIMESTAMPTZ    NOT NULL DEFAULT now(),
   motivo        TEXT
 );
-CREATE INDEX idx_movimientos_producto_id on movimientos(producto_id);
+
+CREATE INDEX idx_movimientos_producto_id ON movimientos(producto_id);

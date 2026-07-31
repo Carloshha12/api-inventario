@@ -1,14 +1,20 @@
 {
   "name": "api-inventario",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "API REST de gestion de inventario con control de stock y registro de movimientos",
+  "main": "src/index.js",
   "scripts": {
-    "start": "node index.js",
-    "dev": "nodemon index.js"
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "api",
+    "rest",
+    "express",
+    "postgresql",
+    "inventario"
+  ],
+  "author": "Carlos Habiague",
   "license": "ISC",
   "type": "module",
   "dependencies": {
