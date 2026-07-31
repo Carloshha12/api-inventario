@@ -7,7 +7,7 @@ export async function listarProductos() {
 }
 export async function obtenerProductoPorId(id) {
   
-  // usamos $1 para indicar que vamos a pasar un parámetro en la consulta sin pasar directamente el valor, evitando así inyecciones SQL
+  // usamos $1 para indicar que vamos a pasar un parametro en la consulta sin pasar directamente el valor, evitando asi inyecciones SQL
 
   const resultado = await pool.query(`SELECT ${COLUMNASProductos} FROM productos WHERE id = $1`, [id]);
   return resultado.rows[0];

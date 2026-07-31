@@ -13,7 +13,7 @@ app.get('/', (req, res) => {
 app.get('/health', (req, res) => {
   res.json({ ok: true });
 });
-// el use se usa para indicar que todas las rutas que comiencen con /api van a ser manejadas por apiRoutes, que es el enrutador principal de la aplicación. Esto permite organizar las rutas de manera modular y mantener el código más limpio y fácil de mantener.
+// el use se usa para indicar que todas las rutas que comiencen con /api van a ser manejadas por apiRoutes, que es el enrutador principal de la aplicacion. Esto permite organizar las rutas de manera modular y mantener el codigo mas limpio y facil de mantener.
 app.use('/api', apiRoutes);
 
 // Ruta no encontrada: cualquier request que no matcheo ninguna ruta anterior
